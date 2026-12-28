@@ -4,6 +4,8 @@ An introduction to how life insurers model their assets and liabilities together
 
 Insurers make promises that can last for decades, and they invest to meet them. Assets and liabilities respond to different things, so looking at either side alone can hide risk. Asset-liability management (ALM) models project both sides together, across many possible economic futures.
 
+**[Open the deck in your browser](https://isaliana.github.io/als-deck/ALS_Deck.html)**
+
 ![Agenda slide showing the four sections of the deck and the topics in each](assets/agenda.png)
 
 The deck covers four areas:
@@ -27,8 +29,9 @@ It suits actuarial, risk and investment readers who know basic insurance terms.
 
 ## Open the deck
 
-1. Download the whole repository (**Code → Download ZIP**, then unzip) or clone it. GitHub shows the HTML as source code, so it has to be opened from your computer.
-2. Open `ALS_Deck.html` in Chrome or Edge. It needs no installation or internet connection.
+**Online:** open [the live deck](https://isaliana.github.io/als-deck/ALS_Deck.html) in Chrome or Edge. The presenter view works there too.
+
+**Offline:** download the whole repository (**Code → Download ZIP**, then unzip) or clone it, then open `ALS_Deck.html`. It needs no installation or internet connection. Use this option if you want to save your own cues.
 
 Keep `ALS_Deck.html` and `ALS_Cues.js` in the same folder. The cues come from that second file.
 
@@ -43,7 +46,7 @@ Keep `ALS_Deck.html` and `ALS_Cues.js` in the same folder. The cues come from th
 ## Present with the script
 
 1. Connect the projector or second screen and set your display to **extend**, not mirror.
-2. Open `ALS_Deck.html` and press **`P`**. The presenter view opens in a second window. If nothing appears, allow pop-ups for the page and press `P` again.
+2. Open the deck and press **`P`**. The presenter view opens in a second window. If nothing appears, allow pop-ups for the page and press `P` again.
 3. Drag the **deck** window to the projector, click its title or tab bar, and press **`F`** for full screen.
 4. Keep the **presenter view** on your laptop. It shows the current slide, the next slide, the cues for this slide, and a "finish this slide by" time.
 5. Move through the slides from either window, with the keyboard or a clicker. Both stay in sync. The timer starts at the first slide change, or when you press **Start**.
