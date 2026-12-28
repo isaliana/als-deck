@@ -1,0 +1,561 @@
+<!-- ALS deck. Content slides: data-topic = slide title, data-stage = section (0 none, 1-4, 5 all done), data-pg = page. -->
+
+<!-- ===================== 1 · TITLE ===================== -->
+<section class="slide cover" data-pg="1">
+  <h1>Asset Liability Strategy Modelling Overview</h1>
+  <aside class="notes">Thanks for coming · quick on basics, more time on how the model works</aside>
+</section>
+
+<!-- ===================== 2 · AGENDA ===================== -->
+<section class="slide" data-topic="Agenda" data-stage="0" data-pg="2">
+  <div class="body">
+    <div class="agenda">
+      <div class="ag c1"><div class="agh"><span class="agn">01</span><span class="agt">Introduction to ALM Modelling</span></div>
+        <ol class="toc"><li><span>ALM purpose overview</span><i>4</i></li><li><span>Why ALM matters</span><i>5</i></li><li><span>High-level modelling workflow</span><i>6</i></li><li><span>Stakeholders</span><i>7</i></li></ol></div>
+      <div class="ag c2"><div class="agh"><span class="agn">02</span><span class="agt">Core Modelling Inputs</span></div>
+        <ol class="toc"><li><span>Asset data essentials</span><i>9</i></li><li><span>Liability profile summary</span><i>10</i></li><li><span>Model assumptions snapshot</span><i>11</i></li></ol></div>
+      <div class="ag c3"><div class="agh"><span class="agn">03</span><span class="agt">Scenario &amp; Asset Valuation</span></div>
+        <ol class="toc"><li><span>Stochastic scenario overview</span><i>13</i></li><li><span>Real-world vs risk-neutral valuation</span><i>14</i></li><li><span>Scenario generation approach</span><i>15</i></li><li><span>Martingale test for ESG</span><i>16</i></li><li><span>1-in-200 shock application</span><i>17</i></li></ol></div>
+      <div class="ag c4"><div class="agh"><span class="agn">04</span><span class="agt">Modelling Approaches &amp; Frameworks</span></div>
+        <ol class="toc"><li><span>Projection engine overview</span><i>19</i></li><li><span>SAA modelling structure</span><i>20</i></li><li><span>Participating bonus mechanics</span><i>21</i></li><li><span>Universal life crediting logic</span><i>22</i></li><li><span>Management action complexity</span><i>23</i></li></ol></div>
+    </div>
+  </div>
+  <aside class="notes">Four parts: why · inputs · scenarios · engine
+Watch for the blue "Where it gets complex" boxes</aside>
+</section>
+
+<!-- ===================== 3 · DIVIDER 01 ===================== -->
+<section class="slide divider" data-pg="3" data-stage="1">
+  <div class="secno">01</div>
+  <h2>Introduction to ALM Modelling</h2>
+  <div class="inthis">Purpose, why it matters, the workflow, stakeholders</div>
+  <aside class="notes">(pause) So, quickly, the why.</aside>
+</section>
+
+<!-- ===================== 4 · ALM PURPOSE ===================== -->
+<section class="slide" data-topic="ALM purpose overview" data-stage="1" data-pg="4">
+  <div class="body s4">
+    <div class="lead">Asset-Liability Management (ALM) ensures financial stability by aligning assets with long-term liability commitments, helping the firm remain <b>solvent, sustainable and profitable</b> across economic cycles.</div>
+    <div class="scale2">
+      <svg class="frame" viewBox="0 0 1712 668" width="1712" height="668">
+        <g stroke="#1F2A44" stroke-width="3" fill="none" stroke-linecap="round">
+          <path d="M235 44 L34 236 M235 44 L436 236"/>
+          <path d="M1477 44 L1276 236 M1477 44 L1678 236"/>
+        </g>
+        <rect x="845" y="44" width="22" height="574" fill="#1F2A44"/>
+        <path d="M740 618 H972 L1006 654 H706 Z" fill="#1F2A44" stroke="#1F2A44" stroke-width="8" stroke-linejoin="round"/>
+        <line x1="235" y1="44" x2="1477" y2="44" stroke="#1F2A44" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="235" cy="44" r="10" fill="#1F2A44"/><circle cx="1477" cy="44" r="10" fill="#1F2A44"/>
+        <circle cx="856" cy="44" r="24" fill="#2F62AB" stroke="#fff" stroke-width="5"/>
+        <path d="M10 590 Q235 668 460 590 Q235 640 10 590 Z" fill="#1F2A44" stroke="#1F2A44" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M1252 590 Q1477 668 1702 590 Q1477 640 1252 590 Z" fill="#1F2A44" stroke="#1F2A44" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+      <div class="hang a bs"><div class="panh">Assets</div><div class="pand">driven by</div><div class="drv"><span>Markets</span><span>Credit</span><span>Reinvestment</span></div></div>
+      <div class="hang l bs"><div class="panh">Liabilities</div><div class="pand">driven by</div><div class="drv"><span>Policyholder behaviour</span><span>Guarantees</span><span>Long-dated promises</span></div></div>
+      <div class="almc2"><div class="almt">ALM</div>
+        <ul><li>Helps manage <b>solvency</b> under varying market conditions</li><li>Balances <b>profitability, risk</b> and <b>regulatory</b> requirements</li><li>Provides a framework to <b>anticipate and manage</b> future cash flows</li></ul></div>
+    </div>
+  </div>
+  <aside class="notes">"You've all seen this picture"
+Assets: markets, credit, reinvestment · Liabilities: behaviour, guarantees
+Different drivers → can't look at one side alone</aside>
+</section>
+
+<!-- ===================== 5 · WHY ALM MATTERS ===================== -->
+<section class="slide" data-topic="Why ALM matters" data-stage="1" data-pg="5">
+  <div class="body">
+    <div class="s5">
+      <div class="deliver panel">
+        <div class="stmt">ALM helps the insurer meet long-term policyholder promises while staying financially resilient. It:</div>
+        <div class="it"><div class="h4">Optimises risk-adjusted return</div><div class="ps">Aligns asset strategy with liability behaviour and cuts unnecessary mismatch risk</div></div>
+        <div class="it"><div class="h4">Supports key decisions</div><div class="ps">Crediting, bonus, pricing and reinsurance strategy, with PRE management</div></div>
+        <div class="it"><div class="h4">Strengthens solvency</div><div class="ps">Manages interest rate, market, liquidity and insurance risk</div></div>
+        <div class="it"><div class="h4">Enables sustainable growth</div><div class="ps">Long-term profitability under uncertainty</div></div>
+      </div>
+      <div class="vr"></div>
+      <div class="catch">
+        <div class="modes">
+          <div class="mode"><div class="pill c1">Duration mismatch</div>{{chart:mismatch}}
+            <div class="mech">Long liabilities, shorter assets, falling rates (and vice versa)</div>
+            <ul class="dash"><li>Maturing assets <b>reinvest at lower yields</b> while liability values balloon</li><li>The classic <b>Japanese life stress</b> of the 1990s–2000s</li></ul></div>
+          <div class="mode"><div class="pill c2">Guarantee underpricing</div>{{chart:guarantee}}
+            <div class="mech">Long-dated guarantees (minimum crediting rates, GMxB riders) are written options</div>
+            <ul class="dash"><li>Priced in a high-rate world, they go <b>deep in-the-money</b> as rates fall</li><li><b>ALM surfaces the cost early</b>, before it compounds</li></ul></div>
+          <div class="mode"><div class="pill c3">Liquidity spiral</div>{{chart:spiral}}
+            <div class="mech">Mass surrenders force asset sales</div>
+            <ul class="dash"><li>Selling at <b>depressed prices crystallises losses</b></li><li>A self-reinforcing loop that <b>stress testing anticipates</b></li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="srcnote">Schematics are illustrative, not to scale</div>
+  <aside class="notes">Left column = the usual list → skip quickly
+Right = what actually hurts: duration mismatch (Japan 1990s) · guarantee = an option we sold · liquidity spiral</aside>
+</section>
+
+<!-- ===================== 6 · WORKFLOW ===================== -->
+<section class="slide" data-topic="High-level modelling workflow" data-stage="1" data-pg="6">
+  <div class="body s6">
+    <div class="lead">The high-level ALM modelling workflow links data, scenarios, projections and reporting into <b>one loop</b>.</div>
+    <div class="flow">
+      <div class="stg k1"><div class="sth"><span class="n">1</span><span class="t">Inputs</span></div><div class="sd">Assets · Liabilities · Assumptions</div><div class="sx">Gather <b>asset, liability and assumption</b> inputs</div></div>
+      <div class="farr">{{chev}}</div>
+      <div class="stg k2"><div class="sth"><span class="n">2</span><span class="t">Scenario engine</span></div><div class="sd">Stochastic &amp; deterministic paths</div><div class="sx">Run <b>stochastic and deterministic</b> scenarios through the engine</div></div>
+      <div class="farr">{{chev}}</div>
+      <div class="stg k3"><div class="sth"><span class="n">3</span><span class="t">Management actions</span></div><div class="sd">Strategy rules applied in-projection</div><div class="sx">Apply <b>management actions and strategy rules</b> during projection</div></div>
+      <div class="farr">{{chev}}</div>
+      <div class="stg k4"><div class="sth"><span class="n">4</span><span class="t">Metrics &amp; reporting</span></div><div class="sd">Financial · Risk · Solvency</div><div class="sx">Produce <b>financial, risk and solvency</b> metrics for decisions</div></div>
+    </div>
+    <svg class="loopback" viewBox="0 0 1712 130" width="1712" height="130">
+      <defs><marker id="lb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker></defs>
+      <path d="M1522 4 V64 H190 V14" fill="none" stroke="#1F2A44" stroke-width="3.5" stroke-dasharray="10 8" marker-end="url(#lb)"/>
+      <rect x="626" y="44" width="460" height="42" rx="21" fill="#fff"/>
+      <text x="856" y="73" font-size="23" font-weight="700" fill="#1F2A44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Results feed the next run</text>
+    </svg>
+  </div>
+  <div class="srcnote">Illustrative schematic</div>
+  <aside class="notes">Simpler than it looks: in → scenarios → actions → out
+The loop back is the bit people forget: what comes out changes what goes in next time</aside>
+</section>
+
+<!-- ===================== 7 · STAKEHOLDERS ===================== -->
+<section class="slide" data-topic="Stakeholders" data-stage="1" data-pg="7">
+  <div class="body s7">
+    <div class="lead">Various stakeholders collaborate to ensure ALM decisions reflect product promises, risk appetite and financial stability.</div>
+    <div class="hub">
+      <svg class="links" viewBox="0 0 1712 626" width="1712" height="626">
+        <defs><marker id="hk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8592A8"/></marker></defs>
+        <g fill="none" stroke="#8592A8" stroke-width="3" marker-end="url(#hk)">
+          <path d="M562 133 C620 133 610 283 660 283"/><path d="M562 333 H660"/><path d="M562 533 C620 533 610 383 660 383"/>
+          <path d="M1052 283 C1102 283 1092 133 1148 133"/><path d="M1052 333 H1148"/><path d="M1052 383 C1102 383 1092 533 1148 533"/>
+        </g>
+      </svg>
+      <div class="side in">
+        <div class="sidet">Shape the inputs</div>
+        <div class="sh"><div class="h4">Experience Study</div><div class="ps"><b>Assumptions</b>: operating &amp; economic assumptions that drive accurate projections</div></div>
+        <div class="sh"><div class="h4">Product &amp; Pricing</div><div class="ps"><b>Product design and guarantees</b> being modelled (the source of liability optionality); product features align with investment and liability behaviour</div></div>
+        <div class="sh"><div class="h4">Reinsurance</div><div class="ps">Reinsurance strategy: supports further management of the <b>risk profile</b></div></div>
+      </div>
+      <div class="core"><div class="corebox"><div class="coret">ALM</div><div class="ps">Manage <b>asset and liability strategy</b>; coordinate to manage and optimise risk-adjusted return</div></div></div>
+      <div class="side out">
+        <div class="sidet">Act on the results</div>
+        <div class="sh"><div class="h4">Financial Reporting</div><div class="ps"><b>Reserves and solvency</b> measurement; monitor reserves, solvency and profitability</div></div>
+        <div class="sh"><div class="h4">Investment</div><div class="ps"><b>Optimise portfolio return</b> within the asset strategy and explore investment opportunities</div></div>
+        <div class="sh"><div class="h4">Risk &amp; Capital</div><div class="ps">Manage <b>risk appetite and limits</b>: set guardrails and risk metrics</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">We don't do this alone
+In: Experience Study, Pricing, Reinsurance · Out: Reporting, Investment, Risk
+Upstream change → we feel it in the results</aside>
+</section>
+
+<!-- ===================== 8 · DIVIDER 02 ===================== -->
+<section class="slide divider" data-pg="8" data-stage="2">
+  <div class="secno">02</div>
+  <h2>Core Modelling Inputs</h2>
+  <div class="inthis">Asset data, liability profile, assumptions</div>
+  <aside class="notes">(pause) Now the inputs. Let's start with assets.</aside>
+</section>
+
+<!-- ===================== 9 · ASSET DATA ===================== -->
+<section class="slide" data-topic="Asset data essentials" data-stage="2" data-pg="9">
+  <div class="body s9">
+    <div class="lead">Asset data provides the foundation for reliable ALM projections. Everything the model needs from an asset reduces to a single specification.</div>
+    <div class="eq">
+      <div class="term lhs">asset</div><div class="op">=</div>
+      <div class="term t1">cash flows</div><div class="op">+</div>
+      <div class="term t2">sensitivities</div><div class="op">+</div>
+      <div class="term t3">reinvestment</div><div class="op">+</div>
+      <div class="term t4">credit</div>
+
+      <div class="cell map"><div class="h4">Model mapping</div><div class="ps">Grouping heterogeneous holdings into a manageable set of model points / asset categories <b>without losing the risk that matters</b></div></div>
+      <div></div>
+      <div class="cell"><div class="h4">Contractual cash flows</div><div class="ps">Coupons, amortisation, maturity; <b>embedded optionality</b> (callable/puttable bonds, prepayable mortgages) that changes cash flows by scenario</div></div>
+      <div></div>
+      <div class="cell"><div class="h4">Risk sensitivities</div><div class="ps"><b>Duration/convexity</b> (rate), <b>spread duration</b> (credit), <b>delta/vega</b> (equity &amp; derivatives)</div></div>
+      <div></div>
+      <div class="cell hot"><div class="h4">Reinvestment rules</div><div class="ps">What happens to cash when an asset matures: which new asset, at what yield, within what limits</div><div class="call">Where many ALM results are actually made</div></div>
+      <div></div>
+      <div class="cell"><div class="h4">Credit characteristics</div><div class="ps">Rating, default probability, recovery, and <b>downgrade/migration</b> behaviour under stress</div></div>
+    </div>
+    <div class="cx four">
+      <div class="cxh">{{gear}}<span>Where it gets complex</span></div>
+      <div class="cxi">Data often comes from <b>multiple sources</b>, in different formats and levels of detail</div>
+      <div class="cxi">Funds need <b>look-through</b> to their underlying holdings</div>
+      <div class="cxi"><b>Credit ratings</b> can differ by agency and reporting basis</div>
+      <div class="cxi"><b>Mapping assets</b> to model categories takes judgement and affects results</div>
+    </div>
+  </div>
+  <aside class="notes">An asset = cash flows + sensitivities + what happens at maturity
+Reinvestment: easy to overlook, drives a lot
+Complexity: several sources · look-through · ratings · asset mapping</aside>
+</section>
+
+<!-- ===================== 10 · LIABILITY PROFILE ===================== -->
+<section class="slide" data-topic="Liability profile summary" data-stage="2" data-pg="10">
+  <div class="body s10">
+    <div class="eq">
+      <div class="term lhs">liability</div><div class="op">=</div>
+      <div class="term t1">best-estimate CF</div><div class="op">+</div>
+      <div class="term t2">embedded options</div><div class="op">+</div>
+      <div class="term t3">behaviour</div>
+
+      <div class="cell c0"><div class="p">A liability profile summary shows how policy obligations behave over time.</div></div>
+      <div></div>
+      <div class="cell c1">{{chart:cf}}<div class="cfcap">Projected liability cash flows by year (illustrative)</div></div>
+      <div></div>
+      <div class="cell c2">
+        <div class="opt"><div class="h4">Surrender</div><div class="ps">Policyholders can walk away, often when it hurts most (dynamic/rational lapse as rates rise)</div></div>
+        <div class="opt"><div class="h4">Guarantees</div><div class="ps">Minimum crediting rate, guaranteed annuity option, maturity guarantee</div></div>
+        <div class="opt"><div class="h4">Participation</div><div class="ps">Discretionary, within fairness and regulatory constraints</div></div>
+      </div>
+      <div></div>
+      <div class="cell c3">
+        <div class="opt"><div class="h4">Dynamic lapse</div><div class="ps">Lapse rates respond to the gap between credited and market rates</div></div>
+        <div class="opt"><div class="h4">Mortality / longevity</div><div class="ps">Level, trend and direction of risk: protection and annuity books pull opposite ways</div></div>
+        <div class="opt"><div class="h4">Expense / inflation</div><div class="ps">Often the quiet driver of long-run strain</div></div>
+      </div>
+    </div>
+    <div class="cx">
+      <div class="cxh">{{gear}}<span>Where it gets complex</span></div>
+      <div class="cxi"><b>Long projections</b> are sensitive to small changes in assumptions</div>
+      <div class="cxi"><b>Grouping policies</b> into model points trades accuracy for run time</div>
+      <div class="cxi"><b>Assumption shocks</b> multiply the number of runs</div>
+    </div>
+  </div>
+  <aside class="notes">Options make it hard: walk away · floor · discretion
+Behaviour: lapses react to rates · mortality both ways · expenses creep
+Complexity: long projections · model points · assumption shocks</aside>
+</section>
+
+<!-- ===================== 11 · ASSUMPTIONS ===================== -->
+<section class="slide" data-topic="Model assumptions snapshot" data-stage="2" data-pg="11">
+  <div class="body s11">
+    <div class="lead">A model assumptions snapshot summarises the core inputs that drive ALM projections.</div>
+    <div class="grp4">
+      <div class="g"><div class="pill c1">Demographics &amp; behaviour</div><div class="chips"><span>Mortality</span><span>Longevity</span><span>Lapse trends</span></div></div>
+      <div class="g"><div class="pill c2">Expenses &amp; inflation</div><div class="chips"><span>Levels</span><span>Outlook</span><span>Cost improvement paths</span></div></div>
+      <div class="g"><div class="pill c3">Investment expectations</div><div class="chips"><span>Returns</span><span>Reinvestment behaviour</span></div></div>
+      <div class="g"><div class="pill c4">Product features</div><div class="chips"><span>Guarantees</span><span>Bonus rules</span><span>Crediting logic</span></div></div>
+    </div>
+  </div>
+  <aside class="notes">FLEX slide. Short: "a summary of the assumption groups, covered most of it, keep going"
+Long: which ones react to the scenario? Mortality/expenses mostly don't; lapses, crediting, bonus do</aside>
+</section>
+
+<!-- ===================== 12 · DIVIDER 03 ===================== -->
+<section class="slide divider" data-pg="12" data-stage="3">
+  <div class="secno">03</div>
+  <h2>Scenario &amp; Asset Valuation</h2>
+  <div class="inthis">Stochastic scenario, scenario generation, Martingale test, 1-in-200 shocks</div>
+  <aside class="notes">(pause) Next, scenarios: where the numbers actually come from.</aside>
+</section>
+
+<!-- ===================== 13 · STOCHASTIC ===================== -->
+<section class="slide" data-topic="Stochastic scenario overview" data-stage="3" data-pg="13">
+  <div class="body s13">
+    <div class="pair">
+      <div class="pane det">
+        <div class="h4">Deterministic run</div><div class="q">“What if rates do X?”</div>
+        <div class="ctrls"><span class="chip">1 path · no randomness</span></div>
+        {{chart:det}}
+        <div class="readout"><span>Cost of a 2% floor</span><b>0.0 bp</b><span class="sub">the single path never dips below it</span></div>
+      </div>
+      <div class="pane sto" id="lab13">
+        <div class="h4">Stochastic run</div><div class="q">“What is the <b>distribution</b> of outcomes across thousands of futures?”</div>
+        <div class="ctrls"><span class="chip">1,000 illustrative paths · antithetic pairs</span></div>
+        <canvas width="800" height="400" aria-label="Simulated yield paths with 50% and 90% bands"></canvas>
+        <div class="readout"><span>Cost of a 2% floor</span><b data-est></b><span class="sub" data-ci></span></div>
+      </div>
+    </div>
+    <div class="three">
+      <div><div class="h4">Guarantees are non-linear</div><div class="ps">Value the average ≠ average the value (Jensen), so a single best-estimate path <b>understates their cost</b></div></div>
+      <div><div class="h4">Scenarios vs convergence</div><div class="ps">More paths reduce Monte Carlo noise but cost runtime; use enough that the metric you care about is stable</div></div>
+      <div><div class="h4">Variance reduction</div><div class="ps">Antithetics and low-discrepancy sequences buy the same accuracy for less runtime</div></div>
+    </div>
+  </div>
+  <div class="srcnote">Illustrative model on synthetic yield paths, not calibrated to a real portfolio. Cost of a floor = average shortfall below 2%, in bp a year.</div>
+  <aside class="notes">Why stochastic? One path vs the spread
+Guarantees non-linear → one path understates the cost
+Antithetic variates: each path + its mirror → less noise for the same run
+Point at the two numbers: same floor, 0 bp on one path vs ~10 bp across the distribution</aside>
+</section>
+
+<!-- ===================== 14 · RW vs RN ===================== -->
+<section class="slide" data-topic="Real-world vs risk-neutral valuation" data-stage="3" data-pg="14">
+  <div class="body s14">
+    <div class="vs">
+      <div class="side rw"><div class="pill c2">Real-world (RW)</div>
+        <div class="def">Focuses on <b>expected outcomes</b> using best-estimate assumptions</div>
+        <ul class="dash"><li>Reflects <b>actual experience</b> such as mortality, lapses and expenses</li><li>Realistic central view with a tail</li><li>Aligns with <b>observed market behaviour</b> for strategic decisions</li><li>Captures management actions under <b>realistic</b> conditions</li></ul>
+        <div class="use"><span class="ul">Used for</span><span class="chip">Business planning</span><span class="chip">Long-term profitability analysis</span></div></div>
+      <div class="vsmid">vs</div>
+      <div class="side rn"><div class="pill c4">Risk-neutral (RN)</div>
+        <div class="def">Calibrates to <b>market prices</b> to ensure consistency with tradable assets</div>
+        <ul class="dash"><li>Essential for liability valuation in <b>market-consistent</b> frameworks</li><li><b>No arbitrage</b>: reproduces market prices</li><li>Ensures <b>fair-value</b> alignment for options and guarantees</li><li>Enables scenario-based pricing of financial risks</li></ul>
+        <div class="use"><span class="ul">Used for</span><span class="chip">Solvency</span><span class="chip">Embedded value</span><span class="chip">Hedging models</span></div></div>
+    </div>
+    <div class="cx">
+      <div class="cxh">{{gear}}<span>Where it gets complex</span></div>
+      <div class="cxi"><b>Different asset classes</b> need different models</div>
+      <div class="cxi"><b>Two bases</b> mean two calibrations, and results that are harder to compare</div>
+      <div class="cxi"><b>Tracing a result</b> back to a scenario input takes work across several steps</div>
+    </div>
+  </div>
+  <aside class="notes">Two questions: RW = "what do we think could happen?" → planning · RN = "what would the market charge?" → guarantees
+Complexity: different models · two calibrations · hard to trace results back to scenarios</aside>
+</section>
+
+<!-- ===================== 15 · SCENARIO GENERATION ===================== -->
+<section class="slide" data-topic="Scenario generation approach" data-stage="3" data-pg="15">
+  <div class="body s15">
+    <div class="lead">Scenario generation defines the simulated economic paths used for ALM modelling.</div>
+    <div class="esg">
+      <div class="ein"><div class="el">Consistent with</div><span class="chip">Historical data</span><span class="chip">Forward-looking assumptions</span></div>
+      <div class="earr">{{chev}}</div>
+      <div class="ebox"><div class="et">ESG</div><div class="ed">Calibrated stochastic models that reflect market behaviour</div></div>
+      <div class="earr">{{chev}}</div>
+      <div class="eout"><div class="el">Produces</div><span class="chip">Yield curves</span><span class="chip">Equity returns</span><span class="chip">Credit spreads</span><span class="chip">Inflation paths</span></div>
+      <div class="earr">{{chev}}</div>
+      <div class="euse"><div class="el">Supports projections in</div><span class="chip rw">Real-world</span><span class="chip rn">Risk-neutral</span></div>
+    </div>
+    <div class="famh">Model families</div>
+    <table class="fam2">
+      <tr><th style="width:36%">Model family</th><th class="neg" style="width:22%">Negative rates</th><th style="width:16%">Mean reversion</th><th>Typical role</th></tr>
+      <tr><td class="k">Hull-White (short rate)</td><td>Allowed</td><td>Yes</td><td>Rates: tractable, fits curve</td></tr>
+      <tr><td class="k">CIR / square-root</td><td>Floored at zero</td><td>Yes</td><td>Rates: positivity by construction</td></tr>
+      <tr><td class="k">Displaced LMM + stochastic vol</td><td>Allowed, down to −displacement</td><td>Configurable</td><td>Rates: negative rates, rich vol / smile fit</td></tr>
+      <tr><td class="k">GBM + stochastic vol</td><td>n/a</td><td>Optional (regimes)</td><td>Equity: fat tails, vol clustering</td></tr>
+    </table>
+  </div>
+  <aside class="notes">ESG gives: rates, equity, spreads, inflation
+Trade-off: negative rates vs fitting vols
+Displaced LMM + stochastic vol → displacement (negative rates) + stochastic vol (fits the smile)</aside>
+</section>
+
+<!-- ===================== 16 · MARTINGALE ===================== -->
+<section class="slide" data-topic="Martingale test for ESG" data-stage="3" data-pg="16">
+  <div class="body s16">
+    <div class="lead">Under the <i>risk-neutral</i> measure, the expected discounted asset value should stay anchored to its initial value: no systematic drift, no hidden arbitrage.</div>
+    <div class="mg">
+      <div class="cond panel"><div class="ptitle">The condition</div>
+        <div class="ps muted">Under the risk-neutral measure (Q)</div>
+        <div class="fx">E<sub>Q</sub>[ D<sub>t</sub> × S<sub>t</sub> ] = S<sub>0</sub></div>
+        <div class="where"><span>S<sub>t</sub></span><div>asset value at time t</div><span>D<sub>t</sub></span><div>discount factor</div><span>S<sub>0</sub></span><div>initial asset value</div></div>
+        <div class="ps concl">The simulated mean of <b>discounted asset values over initial asset value</b> should remain <b class="red">≈ 1.0</b> across projection horizons.</div>
+      </div>
+      <div class="chartp">{{chart:martingale}}</div>
+    </div>
+    <div class="crit">
+      <div class="pass"><div class="ch">Pass criteria</div><ul><li>Mean stays close to 1.0</li><li>No persistent upward/downward drift</li><li>Most observations remain in-band</li><li>Stable across projection horizons</li></ul></div>
+      <div class="warn"><div class="ch">Investigate when</div><ul><li>Bias persists above/below 1.0</li><li>Deviation grows with time</li><li>Confidence bands are breached often</li><li class="act">Then check calibration, drift and discounting</li></ul></div>
+    </div>
+  </div>
+  <div class="srcnote">Illustrative paths, normalised to 1.0 at t0</div>
+  <aside class="notes">Check before we use RN scenarios
+Discounted asset ≈ today's value → average hovers around 1
+Some wobble is fine; look for a pattern
+If it drifts → calibration, drift, discounting</aside>
+</section>
+
+<!-- ===================== 17 · 1-in-200 ===================== -->
+<section class="slide" data-topic="1-in-200 shock application" data-stage="3" data-pg="17">
+  <div class="body s17">
+    <div class="lead">A 1-in-200 shock represents an extreme but plausible adverse market movement used for regulatory and internal risk assessments.</div>
+    <div class="g17">
+      <div class="chartp">{{chart:loss}}</div>
+      <div class="steps4">
+        <div class="st4"><span class="n">1</span><div><div class="h4">Shock</div><div class="ps">Applied to <b>interest rates, equity levels, spreads</b> and other key risk drivers</div></div></div>
+        <div class="st4"><span class="n">2</span><div><div class="h4">Size</div><div class="ps">Magnitudes align with <b>solvency capital frameworks</b> and historic tail events</div></div></div>
+        <div class="st4"><span class="n">3</span><div><div class="h4">Recalculate</div><div class="ps">Models recalculate <b>asset values, liability cash flows and capital positions</b> under the shocked conditions</div></div></div>
+        <div class="st4 hot"><span class="n">4</span><div><div class="h4">Reveal</div><div class="ps">Results highlight <b>vulnerabilities</b> that may not appear in base or mild scenarios</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="srcnote">Illustrative distribution, not to scale</div>
+  <aside class="notes">Once we trust the scenarios → push to the extreme
+1-in-200 = 99.5th percentile, bad but plausible
+Shock rates, equity, spreads → rerun everything
+Chart: base → 99.5% point = the loss that drives capital</aside>
+</section>
+
+<!-- ===================== 18 · DIVIDER 04 ===================== -->
+<section class="slide divider" data-pg="18" data-stage="4">
+  <div class="secno">04</div>
+  <h2>Modelling Approaches &amp; Frameworks</h2>
+  <div class="inthis">Projection engine, SAA, bonus &amp; crediting logic</div>
+  <aside class="notes">(pause) OK, last section: what happens inside the engine.</aside>
+</section>
+
+<!-- ===================== 19 · PROJECTION ENGINE ===================== -->
+<section class="slide" data-topic="Projection engine overview" data-stage="4" data-pg="19">
+  <div class="body s19">
+    <div class="lead">The projection engine links assumptions, scenarios and product mechanics to produce forward-looking financial outcomes.</div>
+    <div class="cyh">Projection steps for each period, on every path</div>
+    <div class="steps7">
+      <div class="s7"><span class="n">1</span><div class="h4">Evolve the economy</div><div class="ps">Pull this period's rates and returns from the scenario</div></div>
+      <div class="s7"><span class="n">2</span><div class="h4">Earn on assets</div><div class="ps">Investment income plus market-value change</div></div>
+      <div class="s7"><span class="n">3</span><div class="h4">Update liabilities</div><div class="ps">Accrue interest and guarantees, apply crediting/bonus, recompute reserves</div></div>
+      <div class="s7"><span class="n">4</span><div class="h4">Policyholder cash flows</div><div class="ps">Premiums in; claims, surrenders, maturities, expenses out</div></div>
+      <div class="s7 hot"><span class="n">5</span><div class="h4">Management actions</div><div class="ps">Rebalance, reset crediting/bonus, hedge, per rules and state</div><span class="ref">More on slide 23</span></div>
+      <div class="s7"><span class="n">6</span><div class="h4">Roll the balance sheet forward</div><div class="ps">New positions, capital and KPIs</div></div>
+      <div class="s7"><span class="n">7</span><div class="h4">Record outputs</div><div class="ps">Store metrics for this node and path</div></div>
+    </div>
+    <svg class="loopb" viewBox="0 0 1712 76" width="1712" height="76">
+      <defs><marker id="pb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker></defs>
+      <path d="M1507 2 V40 H27 V8" fill="none" stroke="#1F2A44" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#pb)"/>
+      <rect x="656" y="22" width="400" height="38" rx="19" fill="#fff"/>
+      <text x="856" y="48" font-size="21" font-weight="700" fill="#1F2A44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Repeat for the next period</text>
+    </svg>
+    <div class="props">
+      <div>Processes liability, asset and scenario inputs <b>consistently across time steps</b></div>
+      <div>Applies product rules, guarantees, bonuses and crediting logic <b>dynamically</b></div>
+      <div>Updates <b>balance sheet, cash flows and capital metrics</b> each projection period</div>
+      <div>Supports <b>deterministic and stochastic</b> runs for planning, valuation and risk analysis</div>
+    </div>
+  </div>
+  <aside class="notes">Same seven steps, every period, every path — run your eye along the row, don't read it
+Step 5 resets apply from next period · management actions come back on slide 23</aside>
+</section>
+
+<!-- ===================== 20 · SAA ===================== -->
+<section class="slide" data-topic="SAA modelling structure" data-stage="4" data-pg="20">
+  <div class="body s20">
+    <div class="lead">SAA modelling structure defines how long-term asset mixes are calibrated and projected.</div>
+    <div class="g20">
+      <div class="steps4">
+        <div class="st4"><span class="n">1</span><div><div class="h4">Set targets</div><div class="ps">Target allocations aligned with <b>risk appetite</b> and <b>liability duration</b></div></div></div>
+        <div class="st4"><span class="n">2</span><div><div class="h4">Project</div><div class="ps"><b>Scenario-based projections</b> test resilience across economic paths</div></div></div>
+        <div class="st4"><span class="n">3</span><div><div class="h4">Constrain</div><div class="ps">Incorporates <b>constraints</b> such as liquidity, credit limits and regulatory rules</div></div></div>
+        <div class="st4 hot"><span class="n">4</span><div><div class="h4">Evaluate</div><div class="ps"><b>Impacts</b> on solvency, earnings stability and participating fund outcomes</div></div></div>
+      </div>
+      <div class="chartp saa3">
+        <div class="xh">Illustrative target allocation</div>
+        <div class="bar">
+          <div style="flex:45;background:#1F2A44">45%</div><div style="flex:19;background:#BED5F1;color:#1F2A44">19%</div><div style="flex:15;background:#AFF3B5;color:#1F2A44">15%</div><div style="flex:9;background:#F0BBC9;color:#1F2A44">9%</div><div style="flex:5;background:#BDF1E9;color:#1F2A44">5%</div><div style="flex:7;background:#D5DEEA;color:#1F2A44">7%</div>
+        </div>
+        <div class="legend">
+          <div><i style="background:#1F2A44"></i>Govt &amp; IG bonds — 45%</div><div><i style="background:#F0BBC9"></i>Alternatives — 9%</div>
+          <div><i style="background:#BED5F1"></i>Credit — 19%</div><div><i style="background:#BDF1E9"></i>Cash &amp; liquidity — 5%</div>
+          <div><i style="background:#AFF3B5"></i>Equity — 15%</div><div><i style="background:#D5DEEA"></i>Reinvestment sleeve — 7%</div>
+        </div>
+        <div class="xh" style="margin-top:34px">Asset duration target vs liability duration (years)</div>
+        <svg class="dur" viewBox="0 0 1000 140" width="1000" height="140" font-family="Arial, Helvetica, sans-serif">
+          <line x1="20" y1="66" x2="980" y2="66" stroke="#D5DEEA" stroke-width="5" stroke-linecap="round"/>
+          <g font-size="27" fill="#6E6E6E" text-anchor="middle">
+            <text x="20" y="104">0</text><text x="180" y="104">2</text><text x="340" y="104">4</text><text x="500" y="104">6</text><text x="660" y="104">8</text><text x="820" y="104">10</text><text x="980" y="104">12</text>
+          </g>
+          <line x1="708" y1="66" x2="772" y2="66" stroke="#2F62AB" stroke-width="8"/>
+          <circle cx="708" cy="66" r="14" fill="#1F2A44" stroke="#fff" stroke-width="3"/><circle cx="772" cy="66" r="14" fill="#2F62AB" stroke="#fff" stroke-width="3"/>
+          <text x="692" y="32" font-size="30" font-weight="700" fill="#1F2A44" text-anchor="end">Assets ≈ 8.6y</text>
+          <text x="788" y="32" font-size="30" font-weight="700" fill="#2F62AB">Liabilities ≈ 9.4y</text>
+          <text x="740" y="136" font-size="27" font-weight="700" fill="#2F62AB" text-anchor="middle">gap ≈ 0.8y</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="srcnote">Illustrative only</div>
+  <aside class="notes">Long-term target mix, tested across scenarios; constraints: liquidity, credit, regulation
+Example: assets 8.6y vs liabilities 9.4y → 0.8y short → "is closing the gap worth it?"</aside>
+</section>
+
+<!-- ===================== 21 · PAR BONUS ===================== -->
+<section class="slide" data-topic="Participating bonus mechanics" data-stage="4" data-pg="21">
+  <div class="body s21">
+    <div class="lead">Participating bonus mechanics govern how surplus is shared with policyholders.</div>
+    <div class="flow3">
+      <div class="col c1"><div class="pill c4">Key drivers</div>
+        <div class="it"><div class="h4">Investment returns</div><div class="ps">Asset performance</div></div>
+        <div class="it"><div class="h4">Experience results</div><div class="ps">Mortality, persistency, expenses</div></div>
+        <div class="it"><div class="h4">Reserving needs</div><div class="ps">Strengthen / release reserve</div></div></div>
+      <div class="farr">{{chev}}</div>
+      <div class="col c2"><div class="pill c2">Bonus mechanism</div>
+        <div class="it"><div class="h4">Smoothing</div><div class="ps">Reduce year-to-year volatility</div></div>
+        <div class="it"><div class="h4">Management action</div><div class="ps">Adjust bonus scales to maintain long-term sustainability</div></div>
+        <div class="it"><div class="h4">Regulatory &amp; fairness</div><div class="ps">Ensure compliant and equitable outcomes</div></div></div>
+      <div class="farr">{{chev}}</div>
+      <div class="col c3"><div class="pill c3">Impact on liabilities &amp; capital</div>
+        <div class="it"><div class="h4">Higher bonuses</div><div class="ps">Increase future liability cash flows</div></div>
+        <div class="it"><div class="h4">Smoothing</div><div class="ps">Moderates sensitivity to short-term movements</div></div>
+        <div class="it"><div class="h4">Fund stability</div><div class="ps">Strategy affects fund stability and risk profile</div></div>
+        <div class="it"><div class="h4">Dynamic modelling</div><div class="ps">Simulates bonus adjustments under scenarios</div></div></div>
+    </div>
+    <div class="sum">Bonus behaviour drives liability cash flows, fund stability and capital requirements</div>
+  </div>
+  <aside class="notes">Bonus = how we share surplus
+Drivers → how we set it → what it changes
+Decided scenario by scenario → feeds back into CF and capital</aside>
+</section>
+
+<!-- ===================== 22 · UL CREDITING ===================== -->
+<section class="slide" data-topic="Universal life crediting logic" data-stage="4" data-pg="22">
+  <div class="body s22" id="lab22">
+    <div class="grid">
+      <div class="left">
+        <div class="eq">
+          <div class="term lhs">credited</div><div class="op">=</div>
+          <div class="term t1">earned yield</div><div class="op">−</div>
+          <div class="term t2">spread</div>
+        </div>
+        <div class="tail">floored by a guarantee, which protects customers in low-rate periods</div>
+        <div class="ctrls ix">
+          <span class="lbl">Credit off</span>
+          <div class="seg" role="group" aria-label="Crediting basis"><button class="on" data-set='{"basis":"portfolio"}' aria-pressed="true">Portfolio yield</button><button data-set='{"basis":"newmoney"}' aria-pressed="false">New-money yield</button></div>
+          <label class="lbl" for="r-floor">Floor</label><input type="range" id="r-floor" min="1" max="3" step="0.25" value="2" data-key="floor"><output for="r-floor"></output>
+          <label class="lbl" for="r-spread">Spread</label><input type="range" id="r-spread" min="0.5" max="1.5" step="0.25" value="1" data-key="spread"><output for="r-spread"></output>
+        </div>
+        <svg class="cred" viewBox="0 0 1040 500" width="1040" height="500" role="img" aria-label="Crediting through an illustrative rate cycle"></svg>
+      </div>
+      <div class="levers">
+        <div class="lv"><span class="mk n"></span><div><div class="h4">Portfolio vs new-money</div><div class="ps">Portfolio yield is stable and slow to move; new-money yields are responsive and competitive. The choice drives how the book behaves when rates move and <b>ties directly into reinvestment strategy</b>.</div></div></div>
+        <div class="lv"><span class="mk">A</span><div><div class="h4">Minimum guarantee is a written put</div><div class="ps">When yields fall below the guarantee we credit more than we earn; the spread compresses or turns negative. <b>A core ALM stress.</b></div><div class="live">Spread squeezed in <b data-a></b> of 20 years</div></div></div>
+        <div class="lv"><span class="mk b">B</span><div><div class="h4">Disintermediation risk</div><div class="ps">If the declared rate lags a rising market, rational policyholders lapse to chase higher rates, <b>forcing asset sales at a loss</b>.</div><div class="live b">Lapse pressure in <b data-b></b> of 20 years</div></div></div>
+        <div class="lv"><span class="mk n"></span><div><div class="h4">Crediting strategy is an ALM lever</div><div class="ps">How fast we pass rate changes through trades competitiveness against spread stability and lapse risk.</div></div></div>
+      </div>
+    </div>
+    {{json:crediting}}
+  </div>
+  <div class="srcnote">Illustrative rate cycle, not calibrated to a real portfolio. Lapse pressure = declared rate more than 1.5% below new-money yield. UL crediting passes investment performance through to policyholders.</div>
+  <aside class="notes">Credited ≈ earned − spread, floored by guarantee
+A: rates fall → floor bites → spread squeezed (the written put)
+B: rates rise fast → declared rate lags → lapses (disintermediation)
+Crediting strategy = an ALM lever
+LIVE: switch to New-money → B (lapse pressure) disappears but A (spread squeeze) grows = the trade-off · raise the floor → A grows</aside>
+</section>
+
+<!-- ===================== 23 · MANAGEMENT ACTION COMPLEXITY ===================== -->
+<section class="slide" data-topic="Management action complexity" data-stage="4" data-pg="23">
+  <div class="body s23">
+    <div class="quad">
+      <div class="q c1"><div class="qh"><span class="n">1</span>Rules interact</div><ul class="dash"><li>Rebalancing, crediting and bonus rules affect each other in every period</li><li>A small rule change can move results in ways that are hard to trace</li></ul></div>
+      <div class="q c2"><div class="qh"><span class="n">2</span>Computing demand grows</div><ul class="dash"><li>Rules are evaluated for every period, on every path</li><li>More scenarios and more detail mean longer runs</li></ul></div>
+      <div class="q c3"><div class="qh"><span class="n">3</span>Changes can collide</div><ul class="dash"><li>Changes built in parallel can conflict when they are combined</li><li>Each change needs testing across the full model</li></ul></div>
+      <div class="q c4"><div class="qh"><span class="n">4</span>Clear governance helps</div><ul class="dash"><li>One place to collect and prioritise changes</li><li>Shared standards, testing and version control</li></ul></div>
+    </div>
+  </div>
+  <aside class="notes">Management actions are step 5 of the engine (slide 19)
+Rules interact · run on every path and period → heavy to compute · parallel changes collide
+→ Clear governance: collect, prioritise, test</aside>
+</section>
+
+<!-- ===================== 24 · DIVIDER TAKEAWAYS ===================== -->
+<section class="slide divider end" data-pg="24" data-stage="5">
+  <h2>Key Takeaways</h2>
+  <aside class="notes">(pause)</aside>
+</section>
+
+<!-- ===================== 25 · KEY TAKEAWAYS ===================== -->
+<section class="slide" data-topic="Key takeaways" data-stage="5" data-pg="25">
+  <div class="body s25">
+    <div class="lead">Three things to take back to your day-to-day ALM work.</div>
+    <div class="take">
+      <div class="tk k1"><div class="tn">01</div><div class="h3">Complexity sits in the inputs</div><div class="p">The projection loop is standard. Results are really made in the asset data, reinvestment rules and management actions.</div></div>
+      <div class="tk k2"><div class="tn">02</div><div class="h3">Two worlds, one model</div><div class="p">Real-world drives strategy and stress; risk-neutral prices the guarantees. The handover from scenarios to projection is where interpretation gets hard.</div></div>
+      <div class="tk k3"><div class="tn">03</div><div class="h3">Governance keeps it scalable</div><div class="p">Management action rules grow more complex over time. Clear governance keeps changes consistent and testable.</div></div>
+    </div>
+    <div class="thanks">Thank you <span>·</span> Questions &amp; discussion</div>
+  </div>
+  <aside class="notes">01 Results are made in the inputs · 02 RW and RN answer different questions; the handover is the hard part · 03 Governance keeps it manageable → thanks, questions</aside>
+</section>
+
